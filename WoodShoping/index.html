@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Havenly | Modern Furniture Studio – Timeless Design</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDF9F4;
+            color: #2C2A29;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EAE3DA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B87C4F;
+            border-radius: 6px;
+        }
+
+        h1, h2, h3, .logo, .nav-links a, .btn, .section-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: #D9A87C;
+            transition: width 0.4s ease;
+        }
+
+        .section-title:hover:after {
+            width: 120px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 40px;
+            background: transparent;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(253, 249, 244, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+            position: fixed;
+            padding: 18px 40px;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #2C2A29;
+            transition: transform 0.25s ease;
+            cursor: pointer;
+        }
+        .logo span {
+            color: #B87C4F;
+            font-weight: 700;
+        }
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.8rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #2C2A29;
+            transition: color 0.2s, transform 0.2s;
+            position: relative;
+            cursor: pointer;
+        }
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background-color: #B87C4F;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: #B87C4F;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(117deg, rgba(44,42,41,0.3) 0%, rgba(0,0,0,0.2) 100%), url('https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            animation: slowZoom 14s infinite alternate ease-in-out;
+        }
+
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .hero-overlay {
+            background: rgba(0,0,0,0.25);
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            margin-left: 8%;
+            animation: fadeSlideUp 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h1 {
+            font-size: 4.2rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #FEF5E7;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        .btn {
+            display: inline-block;
+            background: #D9A87C;
+            color: #2C2A29;
+            padding: 14px 38px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            background: #C08E5F;
+            transform: translateY(-5px);
+            box-shadow: 0 14px 26px rgba(0,0,0,0.12);
+        }
+
+        /* Page Sections (for dynamic content) */
+        .page-section {
+            display: none;
+            animation: fadePage 0.5s ease;
+        }
+        .page-section.active-page {
+            display: block;
+        }
+        @keyframes fadePage {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Featured Grid */
+        .featured, .collection-page, .studio-page, .journal-page, .contact-page {
+            padding: 100px 0 80px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .furniture-card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 18px 30px -12px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .furniture-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 28px 38px -12px rgba(0,0,0,0.15);
+        }
+        .card-img {
+            height: 280px;
+            overflow: hidden;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .furniture-card:hover .card-img img {
+            transform: scale(1.08);
+        }
+        .card-info {
+            padding: 28px 24px;
+        }
+        .card-info h3 {
+            font-size: 1.7rem;
+            font-weight: 500;
+        }
+        .price {
+            font-weight: 600;
+            color: #B87C4F;
+            font-size: 1.35rem;
+            margin: 12px 0 10px;
+        }
+
+        /* About */
+        .about {
+            background: #F3EFE9;
+            padding: 90px 0;
+            margin: 40px 0;
+        }
+        .about-flex {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-img {
+            flex: 1;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 28px 38px -12px rgba(0,0,0,0.2);
+        }
+        .about-img img {
+            width: 100%;
+            display: block;
+            transition: transform 0.7s;
+        }
+        .about-img:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 70px 0;
+            text-align: center;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 50px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 22px -10px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s, filter 0.4s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.07);
+            filter: brightness(0.92);
+        }
+        .overlay-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover .overlay-text {
+            transform: translateY(0);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: #2C2A29;
+            color: #FDF9F4;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .input-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .input-group input {
+            padding: 15px 24px;
+            border-radius: 60px;
+            border: none;
+            width: 320px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .btn-light {
+            background: #D9A87C;
+            color: #1e1e1c;
+            border: none;
+            padding: 15px 32px;
+            border-radius: 60px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-light:hover {
+            background: #f0bc8e;
+            transform: translateY(-4px);
+        }
+
+        footer {
+            background: #1F1D1C;
+            padding: 50px 40px 30px;
+            color: #D4CDC6;
+        }
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .social-icons i {
+            font-size: 1.5rem;
+            margin-right: 18px;
+            margin-top: 12px;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .social-icons i:hover {
+            transform: translateY(-5px);
+            color: #D9A87C;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 70px;
+            padding-top: 20px;
+            border-top: 1px solid #3a3531;
+        }
+
+        @media (max-width: 950px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-content h1 { font-size: 2.8rem; }
+            .navbar { padding: 20px 30px; }
+            .nav-links { gap: 1.8rem; }
+        }
+        @media (max-width: 680px) {
+            .gallery-grid { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; background: rgba(253, 249, 244, 0.96); position: fixed; gap: 12px; }
+            .hero-content { margin-left: 5%; margin-right: 5%; }
+            .container { padding: 0 24px; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.7s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="logo" data-page="home">Havenly<span> Studio</span></div>
+    <ul class="nav-links">
+        <li><a data-page="home">Home</a></li>
+        <li><a data-page="collection">Collection</a></li>
+        <li><a data-page="studio">Studio</a></li>
+        <li><a data-page="journal">Journal</a></li>
+        <li><a data-page="contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME PAGE (Default active) -->
+<div id="home-page" class="page-section active-page">
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Where design meets soul</h1>
+            <p>Timeless furniture, sustainably crafted. Each piece tells a story of comfort, elegance, and modern heritage.</p>
+            <button class="btn" data-page="collection">Explore Collection <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <div class="container featured">
+        <h2 class="section-title">Signature Pieces</h2>
+        <div class="grid">
+            <div class="furniture-card">
+                <div class="card-img"><img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Eclipse Armchair"></div>
+                <div class="card-info"><h3>Eclipse Armchair</h3><div class="price">$1,290</div><p>Velvet upholstery, oak base.</p></div>
+            </div>
+            <div class="furniture-card">
+                <div class="card-img"><img src="https://images.pexels.com/photos/1258116/pexels-photo-1258116.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Milo Coffee Table"></div>
+                <div class="card-info"><h3>Milo Coffee Table</h3><div class="price">$890</div><p>Marble top, solid walnut.</p></div>
+            </div>
+            <div class="furniture-card">
+                <div class="card-img"><img src="https://images.pexels.com/photos/2905050/pexels-photo-2905050.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Haven Bedframe"></div>
+                <div class="card-info"><h3>Haven Bedframe</h3><div class="price">$2,450</div><p>Handcrafted linen headboard.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="about">
+        <div class="container about-flex">
+            <div class="about-text reveal"><h2>Thoughtful craftsmanship</h2><p>Every curve, joint, and finish is made by artisans who value slowness. We blend Scandinavian minimalism with warm organic forms. Sustainability is at our core — using FSC-certified wood.</p><button class="btn" style="background:#2C2A29; color:white;" data-page="studio">Discover our story</button></div>
+            <div class="about-img reveal"><img src="https://images.pexels.com/photos/4392279/pexels-photo-4392279.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Artisan"></div>
+        </div>
+    </section>
+
+    <div class="container gallery">
+        <h2 class="section-title">Inspiration Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/4107307/pexels-photo-4107307.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Living"><div class="overlay-text"><h4>Harmony Living</h4></div></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/4746452/pexels-photo-4746452.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dining"><div class="overlay-text"><h4>Dining Refined</h4></div></div>
+            <div class="gallery-item"><img src="https://images.pexels.com/photos/4098368/pexels-photo-4098368.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Office"><div class="overlay-text"><h4>Home Studio</h4></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- COLLECTION PAGE -->
+<div id="collection-page" class="page-section">
+    <div class="container collection-page">
+        <h2 class="section-title">Our Collection</h2>
+        <p style="margin-bottom: 20px; font-size: 1.1rem;">Handpicked pieces that bring warmth and character to your space.</p>
+        <div class="grid">
+            <div class="furniture-card"><div class="card-img"><img src="https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sofa"></div><div class="card-info"><h3>Arvo Sofa</h3><div class="price">$2,890</div><p>Deep seating, boucle fabric.</p></div></div>
+            <div class="furniture-card"><div class="card-img"><img src="https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Shelving"></div><div class="card-info"><h3>Orion Shelf</h3><div class="price">$1,290</div><p>Solid oak modular system.</p></div></div>
+            <div class="furniture-card"><div class="card-img"><img src="https://images.pexels.com/photos/1350789/pexels-photo-1350789.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dining Table"></div><div class="card-info"><h3>Maple Dining Table</h3><div class="price">$1,990</div><p>Seats 8, organic shape.</p></div></div>
+            <div class="furniture-card"><div class="card-img"><img src="https://images.pexels.com/photos/2395051/pexels-photo-2395051.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Lamp"></div><div class="card-info"><h3>Pendant Light</h3><div class="price">$420</div><p>Handblown glass, brass details.</p></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- STUDIO PAGE -->
+<div id="studio-page" class="page-section">
+    <div class="container studio-page">
+        <h2 class="section-title">Our Studio</h2>
+        <div style="display: flex; gap: 40px; flex-wrap: wrap; margin-top: 40px;">
+            <div style="flex:1"><img src="https://images.pexels.com/photos/4450334/pexels-photo-4450334.jpeg?auto=compress&cs=tinysrgb&w=800" style="width:100%; border-radius: 28px;" alt="Workshop"></div>
+            <div style="flex:1"><h3>Where every piece comes to life</h3><p>Based in the heart of Copenhagen and Brooklyn, our studio collaborates with master artisans. Each piece is made to order, reducing waste and celebrating slowness. We use natural oils, locally sourced timber, and recycled packaging.</p><button class="btn" style="margin-top: 20px;" data-page="contact">Visit Atelier</button></div>
+        </div>
+        <div style="margin-top: 70px;"><h3 class="section-title">Materials & Craft</h3><p style="max-width: 800px;">We prioritize FSC-certified walnut, oak, and eco-friendly finishes. Our textiles are Oeko-Tex certified.</p></div>
+    </div>
+</div>
+
+<!-- JOURNAL PAGE -->
+<div id="journal-page" class="page-section">
+    <div class="container journal-page">
+        <h2 class="section-title">Journal & Stories</h2>
+        <div class="grid" style="margin-top: 50px;">
+            <div class="furniture-card"><div class="card-img"><img src="https://images.pexels.com/photos/6207306/pexels-photo-6207306.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Design story"></div><div class="card-info"><h3>5 trends for mindful living</h3><p>Explore how biophilic design transforms interiors.</p><span style="color:#B87C4F;">Read more →</span></div></div>
+            <div class="furniture-card"><div class="card-img"><img src="https://images.pexels.com/photos/3747468/pexels-photo-3747468.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Maker interview"></div><div class="card-info"><h3>In the studio: Kira M.</h3><p>Meet the ceramicist behind our limited edition vases.</p><span style="color:#B87C4F;">Read more →</span></div></div>
+            <div class="furniture-card"><div class="card-img"><img src="https://images.pexels.com/photos/7104747/pexels-photo-7104747.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Sustainable future"></div><div class="card-info"><h3>Circular design guide</h3><p>How we extend the life of each product.</p><span style="color:#B87C4F;">Read more →</span></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact-page" class="page-section">
+    <div class="container contact-page">
+        <h2 class="section-title">Let's connect</h2>
+        <div style="display: flex; gap: 50px; flex-wrap: wrap; margin: 50px 0;">
+            <div style="flex:1"><i class="fas fa-map-marker-alt" style="font-size: 2rem; color:#B87C4F;"></i><h3>Visit Showroom</h3><p>413 Design District, New York, NY 10013<br>Mon-Fri 10am – 6pm</p><i class="fas fa-envelope" style="margin-top: 20px; display: inline-block;"></i><h3>hello@havenly.com</h3><p>+1 (212) 555 0990</p></div>
+            <div style="flex:1; background:#F3EFE9; padding: 30px; border-radius: 32px;"><h3>Send us a note</h3><input type="text" placeholder="Name" style="width:100%; padding:12px; margin:10px 0; border-radius: 60px; border:1px solid #ddd;"><input type="email" placeholder="Email" style="width:100%; padding:12px; margin:10px 0; border-radius: 60px;"><textarea placeholder="Message" rows="4" style="width:100%; padding:12px; border-radius: 28px;"></textarea><button class="btn" id="contactSubmitBtn" style="margin-top: 12px;">Send Message</button></div>
+        </div>
+    </div>
+</div>
+
+<!-- Newsletter & Footer (Global) -->
+<div class="newsletter">
+    <div class="newsletter-container"><h3>Join the Inner Circle</h3><p>Receive early access, design notes & 10% off your first order.</p><div class="input-group"><input type="email" id="newsEmail" placeholder="Your email address"><button class="btn-light" id="globalSubscribeBtn">Subscribe <i class="fas fa-paper-plane"></i></button></div></div>
+</div>
+<footer>
+    <div class="footer-flex"><div class="footer-col"><h4>Havenly Studio</h4><p>Modern furniture crafted with purpose.</p><div class="social-icons"><i class="fab fa-instagram"></i><i class="fab fa-pinterest"></i><i class="fab fa-facebook-f"></i></div></div><div class="footer-col"><h4 style="gap: 10;">Explore</h4><p data-page="collection" style="cursor:pointer;">New Arrivals</p><p data-page="collection">Living Room</p><p data-page="collection">Bedroom</p></div><div class="footer-col"><h4>Support</h4><p data-page="contact">FAQ</p><p data-page="contact">Returns</p><p data-page="contact">Contact</p></div><div class="footer-col"><h4>Visit Atelier</h4><p>413 Design District, NYC<br>hello@havenly.com</p></div></div>
+    <div class="copyright"><p>&copy; 2025 Havenly Studio — where every piece finds a home.</p></div>
+</footer>
+
+<script>
+    // PAGE ROUTING SYSTEM
+    const pages = {
+        home: document.getElementById('home-page'),
+        collection: document.getElementById('collection-page'),
+        studio: document.getElementById('studio-page'),
+        journal: document.getElementById('journal-page'),
+        contact: document.getElementById('contact-page')
+    };
+
+    function activatePage(pageId) {
+        // Hide all pages
+        Object.values(pages).forEach(page => { if(page) page.classList.remove('active-page'); });
+        if(pages[pageId]) pages[pageId].classList.add('active-page');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Update navbar background style after scroll
+        handleNavScroll();
+    }
+
+    // Event listeners for all navigation buttons and links
+    document.querySelectorAll('[data-page]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            const page = el.getAttribute('data-page');
+            if(page && pages[page]) activatePage(page);
+            e.preventDefault?.();
+        });
+    });
+
+    // Logo click home
+    document.querySelector('.logo').addEventListener('click', () => activatePage('home'));
+    
+    // Handle subscribe button
+    document.getElementById('globalSubscribeBtn')?.addEventListener('click', () => {
+        const email = document.getElementById('newsEmail')?.value;
+        if(email && email.includes('@')) alert(`✨ Thanks ${email}! You're now part of the inner circle.`);
+        else alert("Please enter a valid email address.");
+    });
+    document.getElementById('contactSubmitBtn')?.addEventListener('click', () => alert("Thanks! Our team will get back to you within 24h."));
+    
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    function handleNavScroll() {
+        if (window.scrollY > 40) navbar.classList.add('scrolled');
+        else navbar.classList.remove('scrolled');
+    }
+    window.addEventListener('scroll', handleNavScroll);
+    handleNavScroll();
+
+    // Reveal animation IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) entry.target.classList.add('active');
+        });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    
+    // Card fade in effect on home & collection pages (dynamic)
+    function applyCardAnimation() {
+        document.querySelectorAll('.furniture-card').forEach((card, idx) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 100 + idx * 80);
+        });
+    }
+    // run on load and after page switch
+    setTimeout(applyCardAnimation, 200);
+    const originalActivate = activatePage;
+    window.activatePage = function(pageId) {
+        originalActivate(pageId);
+        setTimeout(applyCardAnimation, 300);
+    };
+    activatePage = function(pageId) {
+        Object.values(pages).forEach(page => { if(page) page.classList.remove('active-page'); });
+        if(pages[pageId]) pages[pageId].classList.add('active-page');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        handleNavScroll();
+        setTimeout(applyCardAnimation, 200);
+    };
+    window.activatePage = activatePage;
+    // override original for dynamic calls
+    document.querySelectorAll('[data-page]').forEach(el => {
+        el.removeEventListener('click', () => {});
+        el.addEventListener('click', (e) => {
+            const page = el.getAttribute('data-page');
+            if(page && pages[page]) activatePage(page);
+            e.preventDefault?.();
+        });
+    });
+    document.querySelector('.logo').onclick = () => activatePage('home');
+    // fix for footer paragraph navigation
+    document.querySelectorAll('.footer-col p[data-page]').forEach(p => {
+        p.style.cursor = 'pointer';
+        p.addEventListener('click', () => { if(p.dataset.page) activatePage(p.dataset.page); });
+    });
+    // ensure all links working
+    console.log('All navigation fully functional!');
+    applyCardAnimation();
+</script>
+</body>
+</html>
